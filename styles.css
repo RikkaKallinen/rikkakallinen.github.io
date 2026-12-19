@@ -1,7 +1,6 @@
 /* styles.css - portfolio styles */
 
-/* colors come from the shirt in my photo: night green, bone, coral flowers, leaf.
-   the Playdex section uses Playdex's own colors */
+/* colors come from the shirt in my photo: night green, bone, coral flowers, leaf */
 :root {
     --night: #12231c;
     --night-up: #1c342a;
@@ -46,7 +45,7 @@ section { padding: clamp(56px, 8vw, 104px) 24px; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-coral { background: var(--coral); color: var(--night); }
-.btn-purple { background: #a78bfa; color: #0f1117; }
+.btn-leaf { background: var(--leaf); color: var(--night); }
 .btn-dark { background: var(--night); color: var(--bone); }
 .btn-line { border-color: currentColor; }
 
@@ -96,15 +95,15 @@ nav a { text-decoration: none; }
 
 
 /* --- Playdex --- */
-.playdex { background: #0f1117; color: #e8e9ee; }
+.playdex { background: #0b1611; color: var(--bone); }
 .playdex-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 36px; }
-.playdex h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); color: #a78bfa; margin-bottom: 8px; }
+.playdex h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); color: var(--leaf); margin-bottom: 8px; }
 .lead { font-size: 1.15rem; }
-.shot { display: block; border-radius: 16px; overflow: hidden; border: 1px solid #2f3546; box-shadow: 0 0 90px rgba(167, 139, 250, 0.22); }
+.shot { display: block; border-radius: 16px; overflow: hidden; border: 1px solid #33503f; box-shadow: 0 0 90px rgba(169, 201, 154, 0.16); }
 .shot img { width: 100%; }
 .playdex-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 40px; }
 .playdex-notes h3 { margin-bottom: 8px; }
-.playdex-notes p { color: #b9bdca; }
+.playdex-notes p { color: #c9cdbd; }
 
 
 /* --- hackathon --- */
