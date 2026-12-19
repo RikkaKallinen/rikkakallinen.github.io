@@ -1,193 +1,75 @@
 // script.js - portfolio interactivity
 
-// --- mobile nav ---
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
+// --- wake up Playdex ---
+// it's on a free host that sleeps when nobody visits, so ping it as soon as
+// this page opens and it has a head start by the time someone clicks through
+fetch('https://playdex-tracker.onrender.com', { mode: 'no-cors' }).catch(() => {});
 
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    hamburger.classList.toggle('open');
-});
 
-// close menu when you click a link or anywhere else on the page
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        hamburger.classList.remove('open');
-    });
-});
-document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-        navLinks.classList.remove('open');
-        hamburger.classList.remove('open');
+// --- hackathon mock-up ---
+// canned examples only: nothing here comes from the real tool
+const examples = [
+    {
+        name: 'Game store orders',
+        ask: 'Give me four orders from a game store, and make one of them a refund.',
+        rows: [
+            ['Order', 'Item', 'Total', 'Status'],
+            ['1041', 'Wireless controller', '$59.99', 'Shipped'],
+            ['1042', 'Puzzle game', '$19.99', 'Delivered'],
+            ['1043', 'Headset', '$84.50', 'Refunded'],
+            ['1044', 'Gift card', '$25.00', 'Delivered']
+        ]
+    },
+    {
+        name: 'Vet appointments',
+        ask: 'I need four vet appointments, with one missing a phone number.',
+        rows: [
+            ['Pet', 'Type', 'Time', 'Phone'],
+            ['Biscuit', 'Dog', '9:00 AM', '555-0112'],
+            ['Moth', 'Cat', '9:30 AM', '555-0147'],
+            ['Pickle', 'Lizard', '10:15 AM', '(empty)'],
+            ['Juniper', 'Rabbit', '11:00 AM', '555-0163']
+        ]
+    },
+    {
+        name: 'Library loans',
+        ask: 'Make four library loans where two are overdue.',
+        rows: [
+            ['Card', 'Book', 'Days left', 'Overdue'],
+            ['L-207', 'Field Guide to Fossils', '6', 'No'],
+            ['L-218', 'Learn to Solder', '-3', 'Yes'],
+            ['L-224', 'The Night Garden', '12', 'No'],
+            ['L-231', 'Bread for Beginners', '-9', 'Yes']
+        ]
     }
-});
-
-// keyboard accessibility for hamburger
-hamburger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        hamburger.click();
-    }
-});
-
-
-// --- highlight active nav link on scroll ---
-const sections = document.querySelectorAll('section[id]');
-const navItems = document.querySelectorAll('.nav-links a');
-
-function updateActiveNav() {
-    let scrollPos = window.scrollY + 120;
-
-    sections.forEach(section => {
-        let top = section.offsetTop;
-        let bottom = top + section.offsetHeight;
-
-        if (scrollPos >= top && scrollPos < bottom) {
-            let id = section.getAttribute('id');
-            navItems.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-            });
-        }
-    });
-}
-window.addEventListener('scroll', updateActiveNav);
-
-
-// --- typing effect in the hero ---
-// cycles through phrases, types them out, pauses, deletes, repeat
-const phrases = [
-    'Software Developer',
-    'Full-Stack Builder',
-    'Problem Solver',
-    'Lifelong Learner'
 ];
-const typingEl = document.getElementById('typingText');
-let phraseIdx = 0;
-let charIdx = 0;
-let deleting = false;
 
-function typeLoop() {
-    let current = phrases[phraseIdx];
-    typingEl.innerHTML = current.substring(0, charIdx) + '<span class="typing-cursor"></span>';
+const picks = document.getElementById('demoPicks');
+const ask = document.getElementById('demoAsk');
+const table = document.getElementById('demoTable');
 
-    if (!deleting) {
-        charIdx++;
-        if (charIdx > current.length) {
-            deleting = true;
-            setTimeout(typeLoop, 2200); // pause before deleting
-            return;
-        }
-        setTimeout(typeLoop, 65);
-    } else {
-        charIdx--;
-        if (charIdx < 0) {
-            deleting = false;
-            charIdx = 0;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            setTimeout(typeLoop, 350);
-            return;
-        }
-        setTimeout(typeLoop, 35); // deleting is faster than typing
-    }
-}
-typeLoop();
+function showExample(index) {
+    const example = examples[index];
+    ask.textContent = example.ask;
 
-
-// --- scroll reveal ---
-// adds .visible class when elements enter viewport, which triggers CSS transitions
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-document.querySelectorAll('.reveal, .reveal-left, .reveal-scale')
-    .forEach(el => revealObserver.observe(el));
-
-
-// --- stat counters ---
-// count up from 0 when the stats bar scrolls into view
-let hasCounted = false;
-
-const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting || hasCounted) return;
-        hasCounted = true;
-
-        document.querySelectorAll('.stat-number').forEach(el => {
-            let target = parseInt(el.dataset.target);
-            let suffix = el.dataset.suffix || '';
-            let duration = 1600;
-            let start = performance.now();
-
-            function tick(now) {
-                let progress = Math.min((now - start) / duration, 1);
-                // cubic ease-out so it decelerates
-                let eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = Math.round(target * eased) + suffix;
-                if (progress < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
+    table.replaceChildren(...example.rows.map((row, rowIndex) => {
+        const tr = document.createElement('tr');
+        row.forEach(text => {
+            const cell = document.createElement(rowIndex === 0 ? 'th' : 'td');
+            cell.textContent = text;
+            tr.append(cell);
         });
-    });
-}, { threshold: 0.3 });
+        return tr;
+    }));
 
-document.querySelectorAll('.stats-bar').forEach(el => counterObserver.observe(el));
-
-
-// --- project filtering ---
-const filterBtns = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        let filter = btn.dataset.filter;
-
-        // swap active button
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // show/hide cards
-        cards.forEach(card => {
-            if (filter === 'all' || card.dataset.tags === filter) {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
-        });
-    });
-});
-
-
-// --- image lightbox ---
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-
-function openLightbox(wrapper) {
-    let img = wrapper.querySelector('img');
-    if (!img) return;
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    [...picks.children].forEach((button, i) => button.setAttribute('aria-pressed', i === index));
 }
 
-function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-}
-
-lightbox.addEventListener('click', closeLightbox);
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+examples.forEach((example, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = example.name;
+    button.addEventListener('click', () => showExample(index));
+    picks.append(button);
 });
-
-
-// --- back to top ---
-const backBtn = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-    backBtn.classList.toggle('show', window.scrollY > 500);
-});
+showExample(0);

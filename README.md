@@ -1,6 +1,6 @@
 # Portfolio
 
-The site I built to showcase the projects I completed during my B.S. in Computer Information Systems at DeVry. First time I've deployed something publicly.
+The site I built to showcase what I build. First time I've deployed something publicly.
 
 Live at https://rikkakallinen.github.io.
 
@@ -19,5 +19,5 @@ python3 -m http.server 8000
 ## Files
 
 - index.html, styles.css, script.js: the site itself
-- images/: project screenshots, organized by project
+- images/: photos and screenshots
 - resume.html: standalone resume page, linked from the site

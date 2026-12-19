@@ -220,6 +220,30 @@ html, body {
     font-weight: 500;
 }
 
+/* featured project */
+.featured {
+    display: grid;
+    grid-template-columns: 2.5in 1fr;
+    gap: 12pt;
+    align-items: center;
+    margin-bottom: 6pt;
+}
+.featured img { width: 100%; display: block; border-radius: 4pt; }
+.featured-title { font-size: 15pt; font-weight: 800; color: var(--green-dark); line-height: 1.2; }
+.featured-tagline { font-size: 9pt; color: var(--text-light); margin-bottom: 3pt; }
+.featured-link { font-size: 8pt; overflow-wrap: anywhere; }
+.featured-link a { color: var(--green-mid); text-decoration: none; font-weight: 500; }
+
+/* recognition callout */
+.award {
+    background: var(--cream);
+    border-left: 4px solid var(--green-accent);
+    border-radius: 4pt;
+    padding: 8pt 10pt;
+}
+.award .entry-title { color: var(--green-dark); font-weight: 700; }
+.award p { font-size: 9pt; line-height: 1.4; color: var(--text-light); }
+
 /* ===== PRINT ===== */
 @page {
     size: letter;
@@ -228,6 +252,8 @@ html, body {
 
 @media print {
     html, body { background: white; }
+    .section h2 { break-after: avoid; }
+    .entry, .award, .featured { break-inside: avoid; }
     .page {
         margin: 0;
         box-shadow: none;
@@ -257,6 +283,7 @@ html, body {
             <div class="contact-item">U.S. Citizen</div>
 
             <span class="contact-label">// online</span>
+            <div class="contact-item">rikkakallinen21@gmail.com</div>
             <div class="contact-item">github.com/RikkaKallinen</div>
             <div class="contact-item">rikkakallinen.github.io</div>
             <div class="contact-item">linkedin.com/in/audreyrkallinen2117</div>
@@ -267,32 +294,27 @@ html, body {
 
             <div class="skill-group">
                 <div class="skill-group-label">Languages</div>
-                <div class="skill-tags">Java, Python, JavaScript, SQL, C#/.NET, C++, HTML/CSS</div>
+                <div class="skill-tags">JavaScript, TypeScript, SQL, C#/.NET, HTML/CSS</div>
             </div>
 
             <div class="skill-group">
-                <div class="skill-group-label">Frameworks &amp; Libraries</div>
-                <div class="skill-tags">React, Node.js, Express, Vite, .NET WinForms, Java Swing, pandas, matplotlib, Tkinter</div>
+                <div class="skill-group-label">Web &amp; Backend</div>
+                <div class="skill-tags">React, Node.js, Express, Vite, Prisma, REST APIs</div>
             </div>
 
             <div class="skill-group">
                 <div class="skill-group-label">Databases</div>
-                <div class="skill-tags">SQLite, MySQL, SQL Server, PostgreSQL, Prisma</div>
+                <div class="skill-tags">PostgreSQL, SQL Server</div>
             </div>
 
             <div class="skill-group">
                 <div class="skill-group-label">Dev Tools</div>
-                <div class="skill-tags">Git/GitHub, GitHub Actions, Visual Studio, VS Code, IntelliJ/Rider, Linux CLI</div>
+                <div class="skill-tags">Git/GitHub, Visual Studio, VS Code</div>
             </div>
 
             <div class="skill-group">
-                <div class="skill-group-label">Security</div>
-                <div class="skill-tags">Wireshark, Snort IDS, Security Onion, iptables, Sysinternals</div>
-            </div>
-
-            <div class="skill-group">
-                <div class="skill-group-label">Embedded</div>
-                <div class="skill-tags">Arduino Mega 2560, ESP32, TinkerCad</div>
+                <div class="skill-group-label">Reporting</div>
+                <div class="skill-tags">Excel (pivot tables, VLOOKUPs), Power Apps</div>
             </div>
         </div>
 
@@ -301,14 +323,14 @@ html, body {
 
             <div class="edu-item">
                 <h3>B.S. Computer Information Systems</h3>
+                <p>DeVry University, GPA 3.23</p>
+            </div>
+            <div class="edu-item">
+                <h3>A.S. Information Technology and Networking</h3>
                 <p>DeVry University</p>
             </div>
             <div class="edu-item">
-                <h3>A.A.S. Information Technology and Networking</h3>
-                <p>DeVry University</p>
-            </div>
-            <div class="edu-item">
-                <h3>Tech. Diploma — Computer Programming</h3>
+                <h3>Tech. Diploma — Programming Essentials</h3>
                 <p>DeVry University</p>
             </div>
             <div class="edu-item">
@@ -331,68 +353,31 @@ html, body {
 
         <section class="section">
             <h2>Summary</h2>
-            <p class="summary">Software developer with a B.S. in Computer Information Systems and hands-on experience across full-stack development, embedded systems, data engineering, and cybersecurity. Background in fintech operations at U.S. Bank brings strong analytical skills, accuracy, and a compliance mindset to every project. Seeking entry-level developer roles.</p>
+            <p class="summary">My interest in computers started as a kid on dial-up, and I recently spent seven years formally in school for it. I'm a software developer with a B.S. in Computer Information Systems who builds full-stack web apps in React and Node and tools in C#/.NET. If I don't know something, I find the answer and document it. I'm ready to bring the discipline I've built in a regulated banking environment to a software team.</p>
         </section>
 
         <section class="section">
-            <h2>Selected Projects</h2>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div class="entry-title">Playdex: Gaming Achievement Tracker</div>
+            <h2>Featured Project</h2>
+            <div class="featured">
+                <a href="https://playdex-tracker.onrender.com"><img src="images/playdex/welcome-page.png" alt="Playdex welcome page with a goal filling up"></a>
+                <div>
+                    <div class="featured-title">Playdex</div>
+                    <p class="featured-tagline">Log and track your games, achievements, and goals across platforms.</p>
+                    <div class="entry-meta">React &middot; Node/Express &middot; PostgreSQL &middot; Prisma &middot; Steam Web API</div>
+                    <p class="featured-link"><strong>Live demo:</strong> <a href="https://playdex-tracker.onrender.com">https://playdex-tracker.onrender.com</a></p>
+                    <p class="featured-link"><strong>Code:</strong> <a href="https://github.com/RikkaKallinen/playdex-achievement-tracker">https://github.com/RikkaKallinen/playdex-achievement-tracker</a></p>
                 </div>
-                <div class="entry-meta">React · Express · PostgreSQL · Prisma · Steam Web API · playdex-tracker.onrender.com</div>
-                <ul>
-                    <li>Built and deployed a full-stack web app with Steam sign-in (OpenID) that syncs a player's library, achievements and hours played, with goals, a session timer and a journal</li>
-                    <li>Designed per-account saving to a PostgreSQL database through Prisma, with signed session cookies and server-side checks so each user can only reach their own data</li>
-                </ul>
             </div>
+            <p class="summary">Full-stack game tracking app I designed and built to deepen my React and backend work. Syncs with the Steam Web API to pull a user's library and achievements, then lets users set achievement-linked goals and open goals (reach a level, finish a quest, journal-style entries). Each game has a playthrough-style timeline mixing achievements, goals, and journal notes. Session wrap-up prompts carry unfinished goals forward so users can pick up where they left off after a long break.</p>
+        </section>
 
-            <div class="entry">
-                <div class="entry-header">
-                    <div class="entry-title">Weather Data Collection &amp; Analysis</div>
-                </div>
-                <div class="entry-meta">Python · SQLite · pandas · matplotlib · noaa-sdk</div>
-                <ul>
-                    <li>Built a multi-script data pipeline that fetched 14 days of hourly NOAA observations (404 rows) into SQLite with fields for temperature, wind, humidity, pressure, and visibility</li>
-                    <li>Wrote SQL queries via pandas, converted Celsius to Fahrenheit, and generated matplotlib line, box, histogram, and comparative visualizations</li>
-                </ul>
+        <section class="section">
+            <h2>Recognition</h2>
+            <div class="award">
+                <div class="entry-title">AI Hackathon &mdash; Top 5 Finalist (Oct&ndash;Dec 2026)</div>
+                <div class="entry-meta">Primary Developer</div>
+                <p>Built a confidential AI-powered test data generator for an AI hackathon. Users describe the data they need in natural language and the tool generates it dynamically. Built in C#/.NET using Visual Studio and an AI API. Advanced from the October first round to the December final, placing in the top 5 overall.</p>
             </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div class="entry-title">Data Structures &amp; Algorithms Benchmark Suite</div>
-                </div>
-                <div class="entry-meta">Python</div>
-                <ul>
-                    <li>Implemented ArrayList, LinkedList, and Binary Search Tree from scratch; benchmarked six sorting and two search algorithms across datasets from 100 to 100,000 records</li>
-                    <li>Simulated an Automatic Call Distributor using a Queue with random routing and real-time queue tracking</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div class="entry-title">Cybersecurity Infrastructure Project</div>
-                </div>
-                <div class="entry-meta">Wireshark · Snort · Security Onion · iptables · Sysinternals</div>
-                <ul>
-                    <li>Analyzed packet captures for OS fingerprinting and port scan detection; configured Snort IDS with custom rules verified through Security Onion</li>
-                    <li>Built iptables firewall with time-based rules, NAT, and DMZ routing; performed live memory analysis on Windows and Linux VMs</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div class="entry-title">Smart Home Automation &amp; Monitoring</div>
-                </div>
-                <div class="entry-meta">C++ · Arduino IDE · TinkerCad</div>
-                <ul>
-                    <li>Wired and programmed three independent sensor modules on an Arduino Mega 2560: a door sensor with LED/buzzer alerts, an ultrasonic distance sensor with proximity scaling, and a photoresistor-driven light</li>
-                    <li>Validated circuits in TinkerCad before physical build; integrated all modules into a single coordinated sketch</li>
-                </ul>
-            </div>
-
-            <p class="see-more">See all 12 projects at <a href="https://rikkakallinen.github.io">rikkakallinen.github.io</a></p>
         </section>
 
         <section class="section">
@@ -405,7 +390,9 @@ html, body {
                 </div>
                 <div class="entry-meta">U.S. Bank · St. Paul, MN</div>
                 <ul>
-                    <li>Analyze cash logistics data to support operational decision-making across vault and teller network</li>
+                    <li>Investigate incoming and outgoing cash and coin movements; track deliveries and identify discrepancies across branches, cash vaults, and Federal Reserves</li>
+                    <li>Communicate with vendors, couriers, branches, and internal departments to resolve issues and cash variances</li>
+                    <li>Use Excel and Power Apps to track and report on cash logistics and identify trends</li>
                 </ul>
             </div>
 
@@ -416,8 +403,8 @@ html, body {
                 </div>
                 <div class="entry-meta">U.S. Bank · St. Paul, MN</div>
                 <ul>
-                    <li>Processed high-volume cash vault transactions with accuracy and compliance in a regulated fintech environment</li>
-                    <li>Used internal banking systems and Microsoft Excel for reporting, reconciliation, and data tracking</li>
+                    <li>Processed high volumes of financial transactions daily with strict accuracy and compliance requirements</li>
+                    <li>Identified and resolved discrepancies across multiple internal systems</li>
                 </ul>
             </div>
 
@@ -429,6 +416,17 @@ html, body {
                 <div class="entry-meta">U.S. Bancorp · Duluth, MN</div>
                 <ul>
                     <li>Managed vault operations, cash handling, and transaction processing with strict accuracy standards</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Client Relationship Consultant and Earlier Roles</div>
+                    <div class="entry-date">2016 – 2022</div>
+                </div>
+                <div class="entry-meta">Various · MN, WI, WA</div>
+                <ul>
+                    <li>Worked in retail banking, wireless sales, and direct support, including two management positions training and mentoring team members</li>
                 </ul>
             </div>
 
