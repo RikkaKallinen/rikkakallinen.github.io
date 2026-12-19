@@ -27,6 +27,7 @@
         <div class="nav-links">
             <a href="#playdex">Playdex</a>
             <a href="#hackathon">Hackathon</a>
+            <a href="#extinction">Extinction</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </div>
@@ -44,18 +45,20 @@
         <img src="images/headshot.jpg" alt="Rikka smiling on a wooden footbridge at night, in a shirt covered in dinosaur skulls and flowers" class="hero-photo" width="521" height="649">
     </div>
 
-    <div class="unlocks">
-        <div class="unlocks-head">
-            <h2>Achievements</h2>
-            <p>3 of 4 unlocked</p>
-        </div>
-        <ul>
-            <li><a href="#playdex"><strong>Ship it</strong><span>Design, build and launch a full-stack app</span><em>Unlocked</em></a></li>
-            <li><a href="#hackathon"><strong>Finalist</strong><span>Reach the top 5 of an AI hackathon</span><em>Unlocked</em></a></li>
-            <li><a href="#about"><strong>Seven years of school</strong><span>Earn a B.S. in Computer Information Systems</span><em>Unlocked</em></a></li>
-            <li class="locked"><a href="#contact"><strong>First developer job</strong><span>Join a team and build things with them</span><em>In progress</em></a></li>
-        </ul>
-    </div>
+    <ul class="work">
+        <li><a href="#playdex">
+            <img src="images/playdex/welcome-page.png" alt="" class="thumb thumb-playdex">
+            <span><strong>Playdex</strong>A game tracker, live now</span>
+        </a></li>
+        <li><a href="#hackathon">
+            <span class="thumb thumb-top5" aria-hidden="true">5</span>
+            <span><strong>AI hackathon</strong>Top 5 finalist</span>
+        </a></li>
+        <li><a href="#extinction">
+            <img src="images/extinction/trex/south-east.png" data-dino="trex" alt="" class="thumb thumb-dino">
+            <span><strong>Extinction</strong>A dinosaur game, in progress</span>
+        </a></li>
+    </ul>
 </header>
 
 <main>
@@ -116,6 +119,27 @@
     </div>
 </section>
 
+<section id="extinction" class="extinction">
+    <div class="inner ext-grid">
+        <div class="arena" id="arena">
+            <figure>
+                <img src="images/extinction/trex/south-east.png" data-dino="trex" alt="Pixel art T-Rex" width="48" height="48">
+                <figcaption>T-Rex bites</figcaption>
+            </figure>
+            <figure>
+                <img src="images/extinction/triceratops/south-west.png" data-dino="triceratops" alt="Pixel art Triceratops" width="48" height="48">
+                <figcaption>Triceratops charges</figcaption>
+            </figure>
+        </div>
+        <div>
+            <p class="wip">Work in progress</p>
+            <h2>Extinction</h2>
+            <p>A 2D arena game I'm building in Unity with C#. You play as a dinosaur and survive timed waves of enemies that grow in number each round.</p>
+            <p>So far I have movement, enemies that chase you, waves, XP and leveling, and two dinosaurs that fight differently. The shop between waves isn't built yet.</p>
+        </div>
+    </div>
+</section>
+
 <section id="about" class="about">
     <div class="inner about-grid">
         <div>
@@ -125,7 +149,7 @@
             <p>By day I track down cash discrepancies at a bank, where accuracy isn't optional. I want to bring that same care to a software team.</p>
 
             <h3>What I work with</h3>
-            <p>JavaScript, TypeScript, React, Node.js, Express, PostgreSQL, Prisma, SQL, C#/.NET, HTML and CSS, Git and GitHub, Visual Studio, VS Code, Excel and Power Apps.</p>
+            <p>JavaScript, TypeScript, React, Node.js, Express, PostgreSQL, Prisma, SQL, C#/.NET, Unity, HTML and CSS, Git and GitHub, Visual Studio, VS Code, Excel and Power Apps.</p>
         </div>
 
         <div>
@@ -159,8 +183,8 @@
 
 <section id="contact" class="contact">
     <div class="inner">
-        <h2>Help me unlock the last one.</h2>
-        <p>I'm looking for my first developer role. If you're hiring, or you just want to talk about games, say hello.</p>
+        <h2>Say hello.</h2>
+        <p>I'm looking for my first developer role. If you're hiring, or you just want to talk about games, I'd love to hear from you.</p>
         <div class="buttons">
             <a href="mailto:rikkakallinen21@gmail.com" class="btn btn-dark">rikkakallinen21@gmail.com</a>
             <a href="https://www.linkedin.com/in/audreyrkallinen2117/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn</a>

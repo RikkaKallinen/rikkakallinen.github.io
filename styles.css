@@ -29,7 +29,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; font-weight: 800; let
 h3 { font-size: 1.25rem; line-height: 1.2; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 
-.inner, nav, .hero-main, .unlocks { max-width: 1160px; margin: 0 auto; }
+.inner, nav, .hero-main, .work { max-width: 1160px; margin: 0 auto; }
 section { padding: clamp(56px, 8vw, 104px) 24px; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -84,27 +84,15 @@ nav a { text-decoration: none; }
     box-shadow: 14px 14px 0 var(--coral);
 }
 
-.unlocks-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-.unlocks-head h2 { font-size: 1.25rem; letter-spacing: 0; }
-.unlocks-head p { color: var(--leaf); font-size: 0.95rem; }
-.unlocks ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.unlocks li a {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 16px 18px;
-    border-radius: 12px;
-    background: var(--night-up);
-    text-decoration: none;
-    transition: background 0.15s;
-}
-.unlocks li a:hover { background: #27463a; }
-.unlocks strong { font-size: 1.12rem; line-height: 1.2; margin-bottom: 4px; }
-.unlocks span { font-size: 0.9rem; line-height: 1.45; margin-bottom: 12px; }
-.unlocks em { font-style: normal; font-weight: 600; font-size: 0.85rem; color: var(--leaf); margin-top: auto; }
-.unlocks .locked a { background: none; box-shadow: inset 0 0 0 2px var(--coral); }
-.unlocks .locked a:hover { background: var(--night-up); }
-.unlocks .locked em { color: var(--coral); }
+/* quick links to the three projects */
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-top: 26px; border-top: 1px solid #33503f; }
+.work a { display: flex; align-items: center; gap: 16px; text-decoration: none; line-height: 1.4; }
+.work strong { display: block; font-size: 1.25rem; line-height: 1.2; }
+.work a:hover strong { color: var(--coral); }
+.thumb { width: 72px; height: 72px; flex: none; border-radius: 14px; }
+.thumb-playdex { object-fit: cover; object-position: 0 50%; }
+.thumb-top5 { display: grid; place-items: center; background: var(--coral); color: var(--night); font: 800 2.9rem/1 var(--head); }
+.thumb-dino { background: var(--leaf); image-rendering: pixelated; }
 
 
 /* --- Playdex --- */
@@ -149,6 +137,36 @@ nav a { text-decoration: none; }
 .demo .demo-note { margin-top: 14px; font-size: 0.85rem; color: var(--ink-soft); }
 
 
+/* --- Extinction --- */
+.extinction { background: var(--night-up); color: var(--bone); }
+.ext-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.extinction h2 { margin-bottom: 18px; }
+.extinction p + p { margin-top: 14px; }
+.extinction .wip {
+    display: inline-block;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+    border: 2px solid var(--coral);
+    border-radius: 8px;
+    color: var(--coral);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+.arena {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 12px;
+    padding: 36px 16px 28px;
+    border-radius: 18px;
+    background: var(--leaf);
+    color: var(--ink);
+}
+.arena figure { text-align: center; }
+.arena img { width: clamp(132px, 17vw, 216px); margin: 0 auto; image-rendering: pixelated; }
+.arena figcaption { font-family: var(--head); font-weight: 700; margin-top: 8px; }
+
+
 /* --- about --- */
 .about { background: var(--bone); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
@@ -172,20 +190,23 @@ footer { color: var(--bone); padding: 24px; text-align: center; font-size: 0.92r
 @media (max-width: 900px) {
     .hero-main { grid-template-columns: 1.3fr 1fr; gap: 32px; }
     .hero-photo { height: 340px; }
-    .unlocks ul { grid-template-columns: 1fr 1fr; }
-    .playdex-notes, .hack-grid, .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .work { gap: 18px; }
+    .work a { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .playdex-notes, .hack-grid, .ext-grid, .about-grid { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 620px) {
     body { font-size: 16px; }
     .hero, section { padding-left: 18px; padding-right: 18px; }
     nav { flex-wrap: wrap; gap: 2px 16px; padding: 14px 0; }
-    .nav-links { gap: 18px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 0.9rem; }
     .hero-main { grid-template-columns: 1fr; gap: 28px; }
     .hero-photo { height: 320px; width: calc(100% - 10px); box-shadow: 10px 10px 0 var(--coral); }
-    .unlocks ul { grid-template-columns: 1fr; }
+    .work { grid-template-columns: 1fr; }
+    .work a { flex-direction: row; align-items: center; gap: 16px; }
     .demo { padding: 20px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn, .unlocks li a { transition: none; }
+    .btn { transition: none; }
 }

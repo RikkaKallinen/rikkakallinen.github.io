@@ -73,3 +73,33 @@ examples.forEach((example, index) => {
     picks.append(button);
 });
 showExample(0);
+
+
+// --- Extinction ---
+// the dinosaurs turn to face the pointer, picking one of 8 sprites by angle
+// the same way PlayerController does it in the game
+const directions = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
+const dinos = document.querySelectorAll('img[data-dino]');
+
+// load every direction up front so turning doesn't flicker
+const sprites = {};
+dinos.forEach(dino => {
+    sprites[dino.dataset.dino] = directions.map(direction => {
+        const image = new Image();
+        image.src = `images/extinction/${dino.dataset.dino}/${direction}.png`;
+        return image.src;
+    });
+});
+
+function faceThePointer(event) {
+    dinos.forEach(dino => {
+        const box = dino.getBoundingClientRect();
+        const x = event.clientX - (box.left + box.width / 2);
+        const y = event.clientY - (box.top + box.height / 2);
+        const slice = Math.round(Math.atan2(y, x) / (Math.PI / 4));
+        const src = sprites[dino.dataset.dino][(slice + 8) % 8];
+        if (dino.src !== src) dino.src = src;
+    });
+}
+document.addEventListener('pointermove', faceThePointer);
+document.addEventListener('pointerdown', faceThePointer);
